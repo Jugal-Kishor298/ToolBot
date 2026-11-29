@@ -1,0 +1,4 @@
+host=10.0.4.22
+port=8443
+max_connections=250
+timeout_ms=1500
