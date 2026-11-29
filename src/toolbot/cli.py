@@ -103,6 +103,20 @@ def _cmd_eval_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_eval_report(args: argparse.Namespace) -> int:
+    from toolbot.config import PROJECT_ROOT
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from evals.report import render_markdown_report, update_readme_tables
+
+    db_path = Path(args.db)
+    print(render_markdown_report(db_path, split=args.split))
+    if args.update_readme:
+        ok = update_readme_tables(db_path=db_path, split=args.split)
+        print("Updated README.md" if ok else "README.md markers not found; skipped update.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="toolbot", description="ToolBot failure-handling harness CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -133,6 +147,12 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--cases", default=None, help="Comma-separated case IDs")
     run_p.add_argument("--db", default=str(DEFAULT_DB_PATH), help="SQLite DB path")
     run_p.set_defaults(func=_cmd_eval_run)
+
+    rep_p = eval_sub.add_parser("report", help="Generate evaluation report from traces.db")
+    rep_p.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    rep_p.add_argument("--db", default=str(DEFAULT_DB_PATH), help="SQLite DB path")
+    rep_p.add_argument("--update-readme", action="store_true", help="Update README.md between result markers")
+    rep_p.set_defaults(func=_cmd_eval_report)
 
     return parser
 
