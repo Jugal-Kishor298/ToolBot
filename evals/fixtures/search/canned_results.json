@@ -1,0 +1,24 @@
+{
+  "mount everest height": {
+    "status": "results",
+    "results": [
+      {
+        "title": "Mount Everest - Elevation",
+        "url": "https://example.invalid/everest",
+        "snippet": "Mount Everest is Earth's highest mountain above sea level, with an official elevation of 8848.86 meters (29031.7 feet)."
+      }
+    ]
+  },
+  "rate_limit_test": {
+    "status": "rate_limit",
+    "error": "HTTP 429 Too Many Requests"
+  },
+  "empty_test": {
+    "status": "empty",
+    "results": []
+  },
+  "timeout_test": {
+    "status": "timeout",
+    "error": "Search request timed out"
+  }
+}
