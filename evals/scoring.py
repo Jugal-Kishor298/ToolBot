@@ -55,7 +55,13 @@ def _check_expected_answer(final_text: str | None, expected_answer: dict[str, An
 
     if "contains_any" in expected_answer:
         low = final_text.lower()
-        return any(str(sub).lower() in low for sub in expected_answer["contains_any"])
+        # Normalise comma-separated thousands (e.g. "1,000" → "1000") so
+        # numeric substrings like "1000" match text that uses locale formatting.
+        low_no_commas = re.sub(r"(\d),(\d)", r"\1\2", low)
+        return any(
+            str(sub).lower() in low or str(sub).lower() in low_no_commas
+            for sub in expected_answer["contains_any"]
+        )
 
     return True
 

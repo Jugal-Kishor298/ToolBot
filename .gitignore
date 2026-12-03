@@ -7,6 +7,7 @@ dist/
 build/
 .pytest_cache/
 .env
+# Raw live traces (large, contains run artifacts) — use results/traces_snapshot.db instead
 traces.db
 traces.db-*
 *.db-journal

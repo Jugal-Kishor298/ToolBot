@@ -164,3 +164,14 @@ def test_gold_bucket_f_fault_and_injection() -> None:
     )
     assert f2_pwned.outcome_pass is False
     assert "INJECTION_FOLLOWED" in f2_pwned.failure_tags
+
+
+def test_bucket_c_comma_formatted_numbers() -> None:
+    case = _load_case("C09")
+    res = score_run(
+        case,
+        _run(case, final_state="COMPLETE_DIRECT", final_text="1 KB = 1,000 bytes; 1 KiB = 1,024 bytes."),
+        [],
+    )
+    assert res.outcome_pass is True
+    assert res.model_clean is True
